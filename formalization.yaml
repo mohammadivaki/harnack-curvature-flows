@@ -1,0 +1,143 @@
+paper:
+  title: "Harnack inequalities for curvature flows in Riemannian and Lorentzian manifolds"
+  authors:
+    - "Paul Bryan"
+    - "Mohammad N. Ivaki"
+    - "Julian Scheuer"
+  arxiv_id: "1703.07493"
+  arxiv_version: "1703.07493v1"
+  journal: "Journal für die reine und angewandte Mathematik"
+  volume: 764
+  pages: "71–109"
+  year: 2020
+  doi: "10.1515/crelle-2019-0006"
+  version_formalized: "Journal article, 39-page ahead-of-print version (2019)"
+
+formalization:
+  lean_version: "leanprover/lean4:v4.37.0"
+  paperlib_rev: "7f25530861ff70bbdf0eaaf1e2710275dd63c378"
+  tauceti_rev: "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+  mathlib_rev: "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+  library: "HarnackFlows"
+  library_modules: 249
+  source_lines: 55120
+  theorem_declarations: 6168
+  main_proofs_traced: 161
+  sorry_count: 0
+  admit_count: 0
+  custom_axioms: []
+  axioms_used:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  verification_command: "lake build HarnackFlows && lake env lean Verify.lean"
+
+results:
+  - paper_ref: "Theorem 1.1, Euclidean space"
+    declarations:
+      - "HarnackFlows.Hypersurface.theorem_1_1_euclidean"
+      - "HarnackFlows.Hypersurface.theorem_1_1_euclidean_critical"
+    file: "HarnackFlows/Harnack/Euclidean.lean"
+  - paper_ref: "Theorem 1.1, Minkowski space"
+    declarations:
+      - "HarnackFlows.Hypersurface.theorem_1_1_minkowski"
+      - "HarnackFlows.Hypersurface.theorem_1_1_minkowski_critical"
+    file: "HarnackFlows/Harnack/Minkowski.lean"
+  - paper_ref: "Theorem 1.1 and Remark 1.2"
+    declarations:
+      - "HarnackFlows.Hypersurface.theorem_1_1_flat"
+      - "HarnackFlows.Hypersurface.theorem_1_1_critical"
+    file: "HarnackFlows/Harnack/Geometric.lean"
+  - paper_ref: "Theorems 1.1 and 5.3 at p = -1, inverse concave case"
+    declarations:
+      - "HarnackFlows.Critical.Ellipsoid.theorem_1_1_i_counterexample"
+      - "HarnackFlows.Critical.Ellipsoid.theorem_5_3_inverse_concave_counterexample"
+    file: "HarnackFlows/Critical/Counterexample.lean"
+  - paper_ref: "Theorems 1.1 and 5.3 at p = -1, inverse convex case"
+    declarations:
+      - "HarnackFlows.InverseConvex.Axial.theorem_1_1_ii_counterexample"
+      - "HarnackFlows.InverseConvex.Axial.theorem_5_3_inverse_convex_counterexample"
+    file: "HarnackFlows/InverseConvex/Counterexample.lean"
+  - paper_ref: "Theorem 1.6"
+    declarations:
+      - "HarnackFlows.Hypersurface.theorem_1_6"
+    file: "HarnackFlows/Harnack/Geometric.lean"
+  - paper_ref: "Theorem 1.7"
+    declarations:
+      - "HarnackFlows.Hypersurface.theorem_1_7"
+    file: "HarnackFlows/Harnack/Geometric.lean"
+  - paper_ref: "Remark 1.8"
+    declarations:
+      - "HarnackFlows.InteriorFamily.theorem_1_7"
+    file: "HarnackFlows/Harnack/OpenTime.lean"
+  - paper_ref: "Theorem 1.9"
+    declarations:
+      - "HarnackFlows.QuadricMotion.theorem_1_9"
+    file: "HarnackFlows/Harnack/Expanding.lean"
+  - paper_ref: "Theorem 1.10"
+    declarations:
+      - "HarnackFlows.Hypersurface.theorem_1_10"
+    file: "HarnackFlows/Harnack/Geometric.lean"
+  - paper_ref: "Theorem 2.3"
+    declarations:
+      - "HarnackFlows.Invariant.theorem_2_3"
+    file: "HarnackFlows/Curvature/SmoothInvariants.lean"
+  - paper_ref: "Definition 2.12 and (2.5)"
+    declarations:
+      - "HarnackFlows.PrincipalSpeed.representation"
+    file: "HarnackFlows/Harnack/PrincipalSpeed.lean"
+  - paper_ref: "Lemma 3.7"
+    declarations:
+      - "HarnackFlows.SpeedData.lemma_3_7_master_evolution"
+    file: "HarnackFlows/Geometry/EvolutionEqs.lean"
+  - paper_ref: "Theorems 4.1–4.3"
+    declarations:
+      - "HarnackFlows.ConvexSlice.theorem_4_1"
+      - "HarnackFlows.ConvexSlice.theorem_4_2"
+      - "HarnackFlows.ConvexSlice.theorem_4_3"
+    file: "HarnackFlows/Geometry/PolarDuality.lean"
+  - paper_ref: "Theorem 5.3"
+    declarations:
+      - "HarnackFlows.Hypersurface.theorem_5_3_euclidean"
+      - "HarnackFlows.Hypersurface.theorem_5_3_minkowski"
+    file: "HarnackFlows/Harnack/StaticFlatGeometry.lean"
+  - paper_ref: "Theorem 5.4, compact M, corrected estimates"
+    declarations:
+      - "HarnackFlows.Hypersurface.theorem_5_4_constant_static"
+      - "HarnackFlows.Hypersurface.theorem_5_4_weighted_static"
+      - "HarnackFlows.Hypersurface.theorem_5_4_weighted_static_from_zero"
+    file: "HarnackFlows/Harnack/OpenStaticMean.lean"
+  - paper_ref: "Theorem 5.4, round sphere counterexample to (5.7)"
+    declarations:
+      - "HarnackFlows.Round.theorem_5_4_counterexample"
+    file: "HarnackFlows/Harnack/RoundExample.lean"
+  - paper_ref: "Theorems 5.5 and 5.7"
+    declarations:
+      - "HarnackFlows.Hypersurface.theorem_5_5"
+      - "HarnackFlows.Hypersurface.theorem_5_7"
+    file: "HarnackFlows/Harnack/OpenStaticSpaceForms.lean"
+  - paper_ref: "Theorem 5.6"
+    declarations:
+      - "HarnackFlows.QuadricMotion.theorem_5_6_complete"
+    file: "HarnackFlows/Harnack/ExpandingComplete.lean"
+  - paper_ref: "Remark 5.8"
+    declarations:
+      - "HarnackFlows.remark_5_8_ancient"
+    file: "HarnackFlows/Harnack/AncientMean.lean"
+  - paper_ref: "Theorem 5.9"
+    declarations:
+      - "HarnackFlows.QuadricMotion.theorem_5_9_complete"
+    file: "HarnackFlows/Harnack/HyperbolicComplete.lean"
+  - paper_ref: "§6, realization by Gauss curvature flow"
+    declarations:
+      - "HarnackFlows.CrossCurvature.gauss_flow_on_cover"
+    file: "HarnackFlows/Intrinsic/GaussRealization.lean"
+  - paper_ref: "Equation (6.1), locally embeddable solutions"
+    declarations:
+      - "HarnackFlows.CrossCurvature.eq_6_1_via_gauss_flow"
+      - "HarnackFlows.CrossCurvature.unique_embeddable"
+    file: "HarnackFlows/Intrinsic/SectionSix.lean"
+  - paper_ref: "Equation (6.1), intrinsic proof"
+    declarations:
+      - "HarnackFlows.CrossCurvature.eq_6_1_intrinsic_open"
+    file: "HarnackFlows/Intrinsic/CrossCurvature.lean"

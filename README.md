@@ -353,9 +353,9 @@ Let $c=\varphi(s)\psi(\nu)$. The first equality in footnote 8 (p. 25) omits the 
 
 $\displaystyle \sum_i(\nabla_X h)(e_i,f'(e_i))=d_h f(\nabla_X h)$ $\displaystyle =cX\left(\frac{f}{c}\right)=X(f)-\frac{f}{c}X(c).$
 
-The contraction in part (ii) is a trace. Thus in footnote 8 we should set $j=i$ and sum over $i$ alone.
+Since the contraction in part (ii) is a trace, in footnote 8 we should set $j=i$ and sum over $i$ alone.
 
-Let $V=\mathrm{grad}_h f$ and $Y=x_{\ast}(\mathrm{grad}_h c)$. By (3.1), we have $x_{\ast}V=-\sigma f\nu-\dot{x}$. Hence the [corrected sum in footnote 8](HarnackFlows/Geometry/EvolutionEqs.lean#L2122-L2142) equals
+Let $V$ be the gradient of $f$ with respect to $h$. By (3.1), we have $x_{\ast}V=-\sigma f\nu-\dot{x}$. Thus, with $Y=x_{\ast}(\mathrm{grad}_h c)$, the [corrected sum in footnote 8](HarnackFlows/Geometry/EvolutionEqs.lean#L2122-L2142) equals
 
 $\displaystyle \overline{\mathrm{Rm}}\left(\dot{x},x_{\ast}V-\frac{f}{c}Y,\nu,\dot{x}\right)$ $\displaystyle =-\sigma f\thinspace\overline{\mathrm{Rm}}(\dot{x},\nu,\nu,\dot{x})$ $\displaystyle -\frac{f}{c}\thinspace\overline{\mathrm{Rm}}(\dot{x},Y,\nu,\dot{x}).$
 

@@ -37,8 +37,8 @@ The declarations below belong to the namespace `HarnackFlows`. Page numbers refe
 - Theorem 1.1 in [Euclidean](HarnackFlows/Harnack/Euclidean.lean) and [Minkowski](HarnackFlows/Harnack/Minkowski.lean) space, signed support function and anisotropy for $p\notin\lbrace 0,-1\rbrace$. `Hypersurface.theorem_1_1_euclidean` and `Hypersurface.theorem_1_1_minkowski`.
 - [Remark 1.2](HarnackFlows/Harnack/Geometric.lean). Constant support weight, including translations. `Hypersurface.theorem_1_1_flat`.
 - [Theorem 1.1, critical case](HarnackFlows/Harnack/Geometric.lean). The corrected monotonicities in [note 1](#formalization-notes). `Hypersurface.theorem_1_1_critical`.
-- [Inverse concave case at $p=-1$](HarnackFlows/Critical/Counterexample.lean). `Critical.Ellipsoid.theorem_1_1_i_counterexample` and `Critical.Ellipsoid.theorem_5_3_inverse_concave_counterexample`.
-- [Inverse convex case at $p=-1$](HarnackFlows/InverseConvex/Counterexample.lean). `InverseConvex.Axial.theorem_1_1_ii_counterexample` and `InverseConvex.Axial.theorem_5_3_inverse_convex_counterexample`.
+- [Inverse concave case](HarnackFlows/Critical/Counterexample.lean) at $p=-1$. `Critical.Ellipsoid.theorem_1_1_i_counterexample` and `Critical.Ellipsoid.theorem_5_3_inverse_concave_counterexample`.
+- [Inverse convex case](HarnackFlows/InverseConvex/Counterexample.lean) at $p=-1$. `InverseConvex.Axial.theorem_1_1_ii_counterexample` and `InverseConvex.Axial.theorem_5_3_inverse_convex_counterexample`.
 - [Theorem 1.6](HarnackFlows/Harnack/Geometric.lean). Mean curvature flow of compact hypersurfaces in a locally symmetric Einstein manifold with nonnegative sectional curvature. `Hypersurface.theorem_1_6`.
 - [Theorem 1.7](HarnackFlows/Harnack/Geometric.lean). Riemannian and Lorentzian space forms, with $\kappa_i\leq 1$ in the Lorentzian case. `Hypersurface.theorem_1_7`.
 - [Remark 1.8](HarnackFlows/Harnack/OpenTime.lean). Parallel weights in space forms. `InteriorFamily.theorem_1_7`.
@@ -265,7 +265,7 @@ For $f=cH$ with constant $c>0$, time rescaling changes the coefficient of $f$ to
 
 For a general parallel weight on a compact hypersurface, the following correction to (5.7) uses the extra term from §3. Put $b_0=\psi\bar R/(n+1)$ and $V=x_{\ast}\mathrm{grad}_h f$. Let $Z$ be the tangential projection of the vertical gradient of $\psi$ and put $C=\overline{\mathrm{Rm}}(V,Z,\nu,V)$. For $0<a<t$, let $\beta$ be the minimum over $M\times[a,t]$ of
 
-$\displaystyle b_0-\sqrt{\max\{0,-C/(2\psi)\}}.$
+$\displaystyle b_0-\sqrt{\max\lbrace 0,-C/(2\psi)\rbrace}.$
 
 At a spatial minimum of $u$ in (1.1), [WeightedMinimum](HarnackFlows/Harnack/WeightedMinimum.lean) proves
 
@@ -320,7 +320,7 @@ In the [intrinsic proof](HarnackFlows/Intrinsic/CrossCurvature.lean), the [varia
 
 $\displaystyle D=\tfrac12 g^{-1}\partial_t g=KA,$ $\displaystyle K=(\det D)^{1/4},$ $\displaystyle A=K^{-1}D.$
 
-Thus the [local shape operators agree](HarnackFlows/Intrinsic/Gluing.lean) on overlaps and vary smoothly in time. No family of immersions depending smoothly on time is assumed. Let $h(V,\cdot)=dK$ and $u=(\partial_t K-dK(V))/K$. Lean [differentiates the Gauss equation](HarnackFlows/Intrinsic/Commutation.lean) and derives the [evolution of $u$](HarnackFlows/Intrinsic/SpeedEvolution.lean) for the Gauss curvature speed. At a spatial minimum, $\partial_t u\geq 4u^2/3$. The [maximum principle](HarnackFlows/Intrinsic/Minimum.lean) gives $u\geq -3/(4t)$. The [gradient identity](HarnackFlows/Intrinsic/Einstein.lean) gives $dK(V)=K^{-1}E^{ij}\nabla_i K\nabla_j K$.
+Thus the [local shape operators agree](HarnackFlows/Intrinsic/Gluing.lean) on overlaps and vary smoothly in time. No family of immersions depending smoothly on time is assumed. Let $h(V,\cdot)=dK$ and $u=(\partial_t K-dK(V))/K$. Lean [differentiates the Gauss equation](HarnackFlows/Intrinsic/Commutation.lean) and derives the [evolution equation](HarnackFlows/Intrinsic/SpeedEvolution.lean) for $u$ under Gauss curvature flow. At a spatial minimum, $\partial_t u\geq 4u^2/3$. The [maximum principle](HarnackFlows/Intrinsic/Minimum.lean) gives $u\geq -3/(4t)$. The [gradient identity](HarnackFlows/Intrinsic/Einstein.lean) gives $dK(V)=K^{-1}E^{ij}\nabla_i K\nabla_j K$.
 
 #### Comparison with the uniqueness argument on p. 38
 

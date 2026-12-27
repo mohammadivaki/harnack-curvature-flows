@@ -349,7 +349,7 @@ The [ellipsoids](HarnackFlows/Critical/Counterexample.lean) and the [axially sym
 
 ### 2. Lemma 3.7 and footnote 8
 
-Write $c=\varphi(s)\psi(\nu)$ and $Y=x_{\ast}\operatorname{grad}_h c$. In footnote 8 (p. 25), the contraction with $f'$ differentiates $f$ with respect to the second fundamental form while holding $c$ fixed. For a tangent vector $X$, the [product rule](HarnackFlows/Geometry/EvolutionEqs.lean#L1186-L1204) yields
+Write $c=\varphi(s)\psi(\nu)$ and $Y=x_{\ast}(\mathrm{grad}_h c)$. In footnote 8 (p. 25), the contraction with $f'$ differentiates $f$ with respect to the second fundamental form while holding $c$ fixed. For a tangent vector $X$, the [product rule](HarnackFlows/Geometry/EvolutionEqs.lean#L1186-L1204) yields
 
 $\displaystyle d_h f(\nabla_X h)=X(f)-\frac{f}{c}X(c).$
 

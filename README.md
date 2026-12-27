@@ -355,11 +355,11 @@ $\displaystyle d_h f(\nabla_X h)=X(f)-\frac{f}{c}X(c).$
 
 Thus the [sum in footnote 8](HarnackFlows/Geometry/EvolutionEqs.lean#L2122-L2142) has the additional term
 
-$\displaystyle -\frac{f}{c}\,\overline{\mathrm{Rm}}(\dot x,Y,\nu,\dot x).$
+$\displaystyle -\frac{f}{c}\thinspace\overline{\mathrm{Rm}}(\dot x,Y,\nu,\dot x).$
 
 Part (ii) of the proof multiplies this sum by $-1/f$. Hence the missing term on the right-hand side of [(3.12)](HarnackFlows/Geometry/EvolutionEqs.lean#L1565-L1605) is
 
-$\displaystyle +\frac{1}{c}\,\overline{\mathrm{Rm}}(\dot x,Y,\nu,\dot x).$
+$\displaystyle +\frac{1}{c}\thinspace\overline{\mathrm{Rm}}(\dot x,Y,\nu,\dot x).$
 
 **This term does not affect Theorems 1.1, 1.6, 1.7 or 1.9.** In Theorem 1.1 the ambient curvature vanishes. In Theorems 1.6 and 1.7 and in the polar flow used in Theorem 1.9, $c\equiv 1$. The term also [vanishes in space forms](HarnackFlows/Geometry/Anisotropy.lean#L218-L241) for the parallel weights in Remark 1.8.
 

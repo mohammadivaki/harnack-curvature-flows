@@ -349,21 +349,35 @@ The [ellipsoids](HarnackFlows/Critical/Counterexample.lean) and the [axially sym
 
 ### 2. Lemma 3.7 and footnote 8
 
-Write $c=\varphi(s)\psi(\nu)$ and $Y=x_{\ast}(\mathrm{grad}_h c)$. In footnote 8 (p. 25), the contraction with $f'$ differentiates $f$ with respect to the second fundamental form while holding $c$ fixed. For a tangent vector $X$, the [product rule](HarnackFlows/Geometry/EvolutionEqs.lean#L1186-L1204) yields
+Let $c=\varphi(s)\psi(\nu)$. The first equality in footnote 8 (p. 25) omits the spatial derivative of $c$. Indeed, in Remark 2.14(iii) we compute $f'$ by differentiating $f=\mathrm{sgn}(p)cF^p$ with respect to the Weingarten operator, keeping $c$ fixed. For any tangent vector $X$ and any $g$-orthonormal frame $(e_i)$, the [product rule](HarnackFlows/Geometry/EvolutionEqs.lean#L1186-L1204) yields
 
-$\displaystyle d_h f(\nabla_X h)=X(f)-\frac{f}{c}X(c).$
+$\displaystyle \sum_i(\nabla_X h)(e_i,f'(e_i))=d_h f(\nabla_X h)$ $\displaystyle =cX\left(\frac{f}{c}\right)=X(f)-\frac{f}{c}X(c).$
 
-Thus the [sum in footnote 8](HarnackFlows/Geometry/EvolutionEqs.lean#L2122-L2142) has the additional term
+The contraction in part (ii) is a trace. Thus in footnote 8 we should set $j=i$ and sum over $i$ alone.
 
-$\displaystyle -\frac{f}{c}\thinspace\overline{\mathrm{Rm}}(\dot x,Y,\nu,\dot x).$
+Let $V=\mathrm{grad}_h f$ and $Y=x_{\ast}(\mathrm{grad}_h c)$. By (3.1), we have $x_{\ast}V=-\sigma f\nu-\dot{x}$. Hence the [corrected sum in footnote 8](HarnackFlows/Geometry/EvolutionEqs.lean#L2122-L2142) equals
 
-Part (ii) of the proof multiplies this sum by $-1/f$. Hence the missing term on the right-hand side of [(3.12)](HarnackFlows/Geometry/EvolutionEqs.lean#L1565-L1605) is
+$\displaystyle \overline{\mathrm{Rm}}\left(\dot{x},x_{\ast}V-\frac{f}{c}Y,\nu,\dot{x}\right)$ $\displaystyle =-\sigma f\thinspace\overline{\mathrm{Rm}}(\dot{x},\nu,\nu,\dot{x})$ $\displaystyle -\frac{f}{c}\thinspace\overline{\mathrm{Rm}}(\dot{x},Y,\nu,\dot{x}).$
 
-$\displaystyle +\frac{1}{c}\thinspace\overline{\mathrm{Rm}}(\dot x,Y,\nu,\dot x).$
+Since the trace in part (ii) occurs with the factor $-1/f$, the missing term on the right-hand side of [(3.12)](HarnackFlows/Geometry/EvolutionEqs.lean#L1565-L1605) is
 
-**This term does not affect Theorems 1.1, 1.6, 1.7 or 1.9.** In Theorem 1.1 the ambient curvature vanishes. In Theorems 1.6 and 1.7 and in the polar flow used in Theorem 1.9, $c\equiv 1$. The term also [vanishes in space forms](HarnackFlows/Geometry/Anisotropy.lean#L218-L241) for the parallel weights in Remark 1.8.
+$\displaystyle +\frac{1}{c}\thinspace\overline{\mathrm{Rm}}(\dot{x},Y,\nu,\dot{x}).$
 
-For $f=\psi(\nu)H$ in Theorem 5.4, [parallel invariance](HarnackFlows/Geometry/Anisotropy.lean#L174-L187) implies $\overline{\mathrm{Rm}}(\dot x,x_{\ast}X,\nu,Y)=0$. Here $Y$ occurs in the fourth slot. This identity alone [does not imply cancellation](HarnackFlows/Geometry/Anisotropy.lean#L306-L317) when $Y$ occurs in the second slot. The weighted estimate in [note 3](#3-remark-18-and-theorem-54) accounts for this term.
+The correction does not affect Theorems 1.1, 1.6, 1.7 or 1.9. Indeed, the ambient space in Theorem 1.1 is flat. In Theorems 1.6 and 1.7 as well as in the polar flow used to prove Theorem 1.9, we have $c\equiv 1$.
+
+For the speeds in Remark 1.8, we have $c=\psi(\nu)$. Since $\psi$ is [invariant under parallel transport](HarnackFlows/Geometry/Anisotropy.lean#L174-L187),
+
+$\displaystyle \overline{\mathrm{Rm}}(\dot{x},x_{\ast}X,\nu,Y)=0$
+
+for every tangent vector $X$. Taking $X=V$ and using (3.1) and the [symmetries of the curvature tensor](HarnackFlows/Geometry/Anisotropy.lean#L189-L214), we obtain
+
+$\displaystyle \overline{\mathrm{Rm}}(\dot{x},Y,\nu,\dot{x})$ $\displaystyle =\overline{\mathrm{Rm}}(x_{\ast}V,Y,\nu,x_{\ast}V).$
+
+The last term [vanishes in a space form](HarnackFlows/Geometry/Anisotropy.lean#L218-L241) since $x_{\ast}V$ and $Y$ are tangent. In the [pointwise example on the product of two unit spheres](HarnackFlows/Geometry/Anisotropy.lean#L273-L317), we have $\overline{\mathrm{Rm}}(\dot{x},x_{\ast}X,\nu,Y)=0$ for every $X$, whereas
+
+$\displaystyle \overline{\mathrm{Rm}}(\dot{x},Y,\nu,\dot{x})=\frac{144}{625}.$
+
+For $f=\psi(\nu)H$, the [estimate for Theorem 5.4](#3-remark-18-and-theorem-54) includes the additional curvature term.
 
 ### 3. Remark 1.8 and Theorem 5.4
 

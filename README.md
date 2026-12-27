@@ -349,35 +349,11 @@ The [ellipsoids](HarnackFlows/Critical/Counterexample.lean) and the [axially sym
 
 ### 2. Lemma 3.7 and footnote 8
 
-Let $c=\varphi(s)\psi(\nu)$. The first equality in footnote 8 (p. 25) omits the spatial derivative of $c$. Indeed, in Remark 2.14(iii) we compute $f'$ by differentiating $f=\mathrm{sgn}(p)cF^p$ with respect to the Weingarten operator, keeping $c$ fixed. For any tangent vector $X$ and any $g$-orthonormal frame $(e_i)$, the [product rule](HarnackFlows/Geometry/EvolutionEqs.lean#L1186-L1204) yields
+Footnote 8 (p. 25) omits the [derivative of the weight](HarnackFlows/Geometry/EvolutionEqs.lean#L1186-L1204) $c=\varphi(s)\psi(\nu)$ when replacing $d_h f(\nabla_X h)$ by $X(f)$. The missing term on the right-hand side of [(3.12)](HarnackFlows/Geometry/EvolutionEqs.lean#L1565-L1605) is
 
-$\displaystyle \sum_i(\nabla_X h)(e_i,f'(e_i))=d_h f(\nabla_X h)$ $\displaystyle =cX\left(\frac{f}{c}\right)=X(f)-\frac{f}{c}X(c).$
+$\displaystyle +\frac{1}{c}\thinspace\overline{\mathrm{Rm}}(\dot{x},x_{\ast}(\mathrm{grad}_h c),\nu,\dot{x}).$
 
-Since the contraction in part (ii) is a trace, in footnote 8 we should set $j=i$ and sum over $i$ alone.
-
-Let $V$ be the gradient of $f$ with respect to $h$. By (3.1), we have $x_{\ast}V=-\sigma f\nu-\dot{x}$. Thus, with $Y=x_{\ast}(\mathrm{grad}_h c)$, the [corrected sum in footnote 8](HarnackFlows/Geometry/EvolutionEqs.lean#L2122-L2142) equals
-
-$\displaystyle \overline{\mathrm{Rm}}\left(\dot{x},x_{\ast}V-\frac{f}{c}Y,\nu,\dot{x}\right)$ $\displaystyle =-\sigma f\thinspace\overline{\mathrm{Rm}}(\dot{x},\nu,\nu,\dot{x})$ $\displaystyle -\frac{f}{c}\thinspace\overline{\mathrm{Rm}}(\dot{x},Y,\nu,\dot{x}).$
-
-Since the trace in part (ii) occurs with the factor $-1/f$, the missing term on the right-hand side of [(3.12)](HarnackFlows/Geometry/EvolutionEqs.lean#L1565-L1605) is
-
-$\displaystyle +\frac{1}{c}\thinspace\overline{\mathrm{Rm}}(\dot{x},Y,\nu,\dot{x}).$
-
-The correction does not affect Theorems 1.1, 1.6, 1.7 or 1.9. Indeed, the ambient space in Theorem 1.1 is flat. In Theorems 1.6 and 1.7 as well as in the polar flow used to prove Theorem 1.9, we have $c\equiv 1$.
-
-For the speeds in Remark 1.8, we have $c=\psi(\nu)$. Since $\psi$ is [invariant under parallel transport](HarnackFlows/Geometry/Anisotropy.lean#L174-L187),
-
-$\displaystyle \overline{\mathrm{Rm}}(\dot{x},x_{\ast}X,\nu,Y)=0$
-
-for every tangent vector $X$. Taking $X=V$ and using (3.1) and the [symmetries of the curvature tensor](HarnackFlows/Geometry/Anisotropy.lean#L189-L214), we obtain
-
-$\displaystyle \overline{\mathrm{Rm}}(\dot{x},Y,\nu,\dot{x})$ $\displaystyle =\overline{\mathrm{Rm}}(x_{\ast}V,Y,\nu,x_{\ast}V).$
-
-The last term [vanishes in a space form](HarnackFlows/Geometry/Anisotropy.lean#L218-L241) since $x_{\ast}V$ and $Y$ are tangent. In the [pointwise example on the product of two unit spheres](HarnackFlows/Geometry/Anisotropy.lean#L273-L317), we have $\overline{\mathrm{Rm}}(\dot{x},x_{\ast}X,\nu,Y)=0$ for every $X$, whereas
-
-$\displaystyle \overline{\mathrm{Rm}}(\dot{x},Y,\nu,\dot{x})=\frac{144}{625}.$
-
-For $f=\psi(\nu)H$, the [estimate for Theorem 5.4](#3-remark-18-and-theorem-54) includes the additional curvature term.
+The correction does not affect Theorem 1.1, where the ambient space is flat, or Theorems 1.6, 1.7 and 1.9, where $c\equiv 1$.
 
 ### 3. Remark 1.8 and Theorem 5.4
 

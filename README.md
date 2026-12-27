@@ -363,7 +363,7 @@ Equation (5.7) contains $u-\bar{R}/(n+1)$. For $f=cH$ with constant $c>0$ the [c
 
 ### 4. The uniqueness argument in §6
 
-The paper invokes Buckland’s uniqueness theorem to identify the flow before applying Theorem 1.1. [Lemma 3.4.4 of Bryan, Ivaki and Scheuer](https://doi.org/10.1017/9781108884136.005) gives the equation for the induced metric. Lean [constructs the Gauss curvature flow on a cover](HarnackFlows/Intrinsic/GaussRealization.lean) and proves [forward uniqueness](HarnackFlows/Intrinsic/SectionSix.lean) within the locally embeddable class from a common positive time. This suffices for (6.1). The general initial value uniqueness theorem is outside the scope of this argument.
+The paper invokes Buckland’s uniqueness theorem to identify the flow before applying Theorem 1.1. Lean [constructs the Gauss curvature flow on a cover](HarnackFlows/Intrinsic/GaussRealization.lean) and proves [forward uniqueness](HarnackFlows/Intrinsic/SectionSix.lean) within the locally embeddable class from a common positive time. This suffices for (6.1). The general initial value uniqueness theorem is outside the scope of this argument.
 
 ## Build and Verification
 

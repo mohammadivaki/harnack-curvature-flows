@@ -22,6 +22,7 @@ formalization:
   library_modules: 249
   source_lines: 55120
   theorem_declarations: 6168
+  theorem_entries: 6170
   main_proofs_traced: 161
   sorry_count: 0
   admit_count: 0
@@ -30,7 +31,7 @@ formalization:
     - "propext"
     - "Classical.choice"
     - "Quot.sound"
-  verification_command: "lake build HarnackFlows && lake env lean Verify.lean"
+  verification_command: "lake build HarnackFlows && lake env lean Verify.lean && lake env lean --run Replay.lean"
 
 results:
   - paper_ref: "Theorem 1.1, Euclidean space"

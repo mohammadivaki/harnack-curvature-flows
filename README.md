@@ -372,10 +372,13 @@ With [elan](https://github.com/leanprover/elan) installed, run the following com
 1. `lake exe cache get`
 2. `lake build HarnackFlows`
 3. `lake env lean Verify.lean`
+4. `lake env lean --run Replay.lean`
 
 The [toolchain](lean-toolchain) selects Lean 4.37.0. The [manifest](lake-manifest.json) pins [PaperLib](https://github.com/google-deepmind/formal-papers), [TauCeti](https://github.com/TauCetiProject/TauCeti) and [mathlib](https://github.com/leanprover-community/mathlib4).
 
-[Verify.lean](Verify.lean) checks that [HarnackFlows.lean](HarnackFlows.lean) imports all 248 modules listed in the audit. It checks the axiom dependencies of 6,168 theorem declarations, traces 161 main proofs and verifies the compactness hypothesis in Theorems 1.6 and 5.4. The library contains 55,120 lines of Lean, including the root module. There are no `sorry`, `admit` or custom axioms. The only axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+[Verify.lean](Verify.lean) checks that [HarnackFlows.lean](HarnackFlows.lean) imports all 248 modules listed in the audit. It checks all project declarations for incomplete proofs and unexpected axioms, traces 161 main proofs and verifies the compactness hypothesis in Theorems 1.6 and 5.4. The 249 modules, including the root, contain 55,120 lines of Lean. The audit checks 6,170 theorem entries, including identical repetitions across modules. There are no `sorry`, `admit` or custom axioms. The only axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+
+[Replay.lean](Replay.lean) rechecks the project declarations in Lean’s kernel over the external imports.
 
 <details>
 <summary>Inspect the theorem statements and axioms in Lean</summary>

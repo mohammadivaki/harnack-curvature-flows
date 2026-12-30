@@ -405,8 +405,6 @@ The correction does not affect Theorem 1.1, where the ambient space is flat, or 
 
 ### 3. Remark 1.8 and Theorem 5.4
 
-Theorem 1.6 (p. 5) assumes that $M$ is compact. We use the same hypothesis in [Theorem 5.4](HarnackFlows/Harnack/OpenStaticMean.lean) (p. 34), where the proof applies the maximum principle to (5.4) without restating compactness.
-
 Equation (5.7) contains $u-\bar{R}/(n+1)$. For $f=cH$ with constant $c>0$ the [correct expression](HarnackFlows/Harnack/OpenStaticMean.lean) is $u-c\bar{R}/(n+1)$. For every $0<c<1$, [round spheres](HarnackFlows/Harnack/RoundExample.lean) violate the inequality with the printed coefficient. [Theorem 1.6](HarnackFlows/Harnack/InteriorMean.lean) has $c=1$ and holds as stated. For a variable parallel weight, the [weighted estimate](HarnackFlows/Harnack/WeightedInitial.lean) includes the curvature term from Lemma 3.7. The discussion of §5 above explains the choice of coefficient.
 
 ### 4. The uniqueness argument in §6

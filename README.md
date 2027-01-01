@@ -66,7 +66,7 @@ The declarations below belong to the namespace `HarnackFlows`. Page numbers refe
 
 <div align="center">
 
-$\displaystyle H=\operatorname{tr}W=\sum_i \kappa_i\gt 0.$
+$\displaystyle H=\mathrm{tr}\thinspace W=\sum_i \kappa_i\gt 0.$
 
 </div>
 
@@ -120,7 +120,7 @@ $\displaystyle \sqrt{\frac{b}{a}}\exp\left(\frac{(a-b)\bar{R}}{n+1}\right).$
 <details>
 <summary>§2 · Curvature functions</summary>
 
-[OperatorFunctions](HarnackFlows/Curvature/OperatorFunctions.lean) works with a smooth representation $\Phi=\rho(p_1,\ldots,p_m)$ by power sums, as in (2.5). The corresponding power sums of an endomorphism $W$ are $\operatorname{tr}(W^k)$. Definition 2.12 includes this representation in the definition of a curvature function. [InvariantPolynomial](HarnackFlows/Curvature/InvariantPolynomial.lean) derives the power sum representation for symmetric polynomials from Newton’s identities. [DeterminantExample](HarnackFlows/Curvature/DeterminantExample.lean) proves the determinant formula in Example 2.2, including the factor $1/k!$.
+[OperatorFunctions](HarnackFlows/Curvature/OperatorFunctions.lean) works with a smooth representation $\Phi=\rho(p_1,\ldots,p_m)$ by power sums, as in (2.5). The corresponding power sums of an endomorphism $W$ are $\mathrm{tr}(W^k)$. Definition 2.12 includes this representation in the definition of a curvature function. [InvariantPolynomial](HarnackFlows/Curvature/InvariantPolynomial.lean) derives the power sum representation for symmetric polynomials from Newton’s identities. [DeterminantExample](HarnackFlows/Curvature/DeterminantExample.lean) proves the determinant formula in Example 2.2, including the factor $1/k!$.
 
 For a smooth symmetric function $\Phi$ on an open permutation-invariant set $\Gamma$, [InvariantExtension](HarnackFlows/Curvature/InvariantExtension.lean) proves the representation cited on p. 13. The function $\rho$ is smooth on an open neighborhood of the image of $\Gamma$ under the first $n$ power sums. This includes spectra with repeated eigenvalues.
 
@@ -141,7 +141,7 @@ At repeated eigenvalues the coefficient in (2.7) is half the second directional 
 
 [FlowCalculus](HarnackFlows/Geometry/FlowCalculus.lean) treats the affine connection, the tangential and normal decompositions and Lemmas 3.1–3.2. In (1.1) the normal is parallel along each time line. [EvolutionEqs](HarnackFlows/Geometry/EvolutionEqs.lean) proves Lemmas 3.3–3.6 by commuting covariant derivatives and differentiating the shape operator. The trace and second differential from §2 enter Lemma 3.7.
 
-Write $c=\varphi(s)\psi$ and let $W$ denote the shape operator. Set $Y=x_{\ast}W^{-1}\operatorname{grad}_g c$. The general formula `SpeedData.lemma_3_7_master_evolution` contains the term
+Write $c=\varphi(s)\psi$ and let $W$ denote the shape operator. Set $Y=x_{\ast}W^{-1}\thinspace\mathrm{grad}_g\thinspace c$. The general formula `SpeedData.lemma_3_7_master_evolution` contains the term
 
 <div align="center">
 
@@ -389,7 +389,7 @@ Both times are interior to the interval of the [geometric flow](HarnackFlows/Inv
 
 #### Einstein term in Theorem 1.6, Remark 1.8 and Theorem 5.4 (pp. 5–6 and 34)
 
-[Mean](HarnackFlows/Harnack/Mean.lean) and [InteriorMean](HarnackFlows/Harnack/InteriorMean.lean) take $H=\operatorname{tr} W$. The unweighted calculation proves
+[Mean](HarnackFlows/Harnack/Mean.lean) and [InteriorMean](HarnackFlows/Harnack/InteriorMean.lean) take $H=\mathrm{tr}\thinspace W$. The unweighted calculation proves
 
 <div align="center">
 
@@ -399,7 +399,7 @@ $\displaystyle \partial_t H-b(dH,dH)-\frac{\bar{R}H}{n+1}+\frac{H}{2t}\geq 0.$
 
 For $f=cH$ with constant $c\gt 0$, time rescaling changes the coefficient of $f$ to $c\bar{R}/(n+1)$. For a variable weight with the curvature cancellation of §3, `theorem_5_4_mcf_einstein_of_bonus_le` allows any constant $\beta\leq \psi\bar{R}/(n+1)$ everywhere. On a compact hypersurface `theorem_5_4_mcf_einstein_anisotropic` takes the infimum of this expression.
 
-For a general parallel weight on a compact hypersurface, the following correction to (5.7) uses the extra term from §3. Put $b_0=\psi\bar R/(n+1)$ and $V=x_{\ast}\operatorname{grad}_h f$. Let $Z$ be the tangential projection of the vertical gradient of $\psi$ and put $C=\overline{\mathrm{Rm}}(V,Z,\nu,V)$. For $0\lt a\lt t$, let $\beta$ be the minimum over $M\times[a,t]$ of
+For a general parallel weight on a compact hypersurface, the following correction to (5.7) uses the extra term from §3. Put $b_0=\psi\bar R/(n+1)$ and $V=x_{\ast}\thinspace\mathrm{grad}_h\thinspace f$. Let $Z$ be the tangential projection of the vertical gradient of $\psi$ and put $C=\overline{\mathrm{Rm}}(V,Z,\nu,V)$. For $0\lt a\lt t$, let $\beta$ be the minimum over $M\times[a,t]$ of
 
 <div align="center">
 
@@ -460,7 +460,7 @@ The proof starts with a local isometric immersion at a fixed time. The [Gauss an
 
 <div align="center">
 
-$\displaystyle E=\operatorname{adj}A, \quad \det E=K^2, \quad c=Kh.$
+$\displaystyle E=\mathrm{adj}\thinspace A, \quad \det E=K^2, \quad c=Kh.$
 
 </div>
 
@@ -534,7 +534,7 @@ By the [maximum principle](HarnackFlows/Harnack/OpenTime.lean), we obtain the fo
 Footnote 8 (p. 25) omits the [derivative of the weight](HarnackFlows/Geometry/EvolutionEqs.lean#L1186-L1204) $c=\varphi(s)\psi(\nu)$ when replacing $d_h f(\nabla_X h)$ by $X(f)$. The missing term on the right-hand side of [(3.12)](HarnackFlows/Geometry/EvolutionEqs.lean#L1565-L1605) is
 
 $$
-+\frac{1}{c}\thinspace\overline{\mathrm{Rm}}(\dot{x},x_{\ast}(\operatorname{grad}_h c),\nu,\dot{x}).
++\frac{1}{c}\thinspace\overline{\mathrm{Rm}}(\dot{x},x_{\ast}(\mathrm{grad}_h\thinspace c),\nu,\dot{x}).
 $$
 
 The correction does not affect Theorem 1.1, where the ambient space is flat, or Theorems 1.6, 1.7 and 1.9, where $c\equiv 1$.

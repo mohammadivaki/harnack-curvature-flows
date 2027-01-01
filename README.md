@@ -62,7 +62,15 @@ The declarations below belong to the namespace `HarnackFlows`. Page numbers refe
 
 [Hypersurface](HarnackFlows/Geometry/Hypersurface.lean) starts with a smooth codimension one family $x$ on $M\times(0,T)$, a smooth normal $\nu$ with $\bar g(\nu,\nu)=\sigma=\pm1$ and the positivity of $g$ and $h$. The proof uses the torsion free ambient connection to show that $h$ is symmetric. The inverse of $g$ determines the tangential projection and the inverse of $h$ the vector field $V$ determined by $h(V,\cdot)=df$. Hence $h(V,V)=b(df,df)$ for $b=h^{-1}$.
 
-[Geometric](HarnackFlows/Harnack/Geometric.lean) imposes (1.2) on the immersion. The normal component $f=-\bar g(\partial_t x,\nu)$ is smooth. In a [principal frame](HarnackFlows/Geometry/PrincipalFrames.lean), strict convexity implies $\kappa_i>0$. Thus $f$ has the sign of $p$ for the curvature powers. For Theorem 1.6, $H=\mathrm{tr}W=\sum_i \kappa_i>0$. This permits the construction of $h/f$ and includes all the data used in [InteriorFamily](HarnackFlows/Geometry/Interior.lean).
+[Geometric](HarnackFlows/Harnack/Geometric.lean) imposes (1.2) on the immersion. The normal component $f=-\bar g(\partial_t x,\nu)$ is smooth. In a [principal frame](HarnackFlows/Geometry/PrincipalFrames.lean), strict convexity implies $\kappa_i\gt 0$. Thus $f$ has the sign of $p$ for the curvature powers. For Theorem 1.6,
+
+<div align="center">
+
+$\displaystyle H=\operatorname{tr}W=\sum_i \kappa_i\gt 0.$
+
+</div>
+
+This permits the construction of $h/f$ and includes all the data used in [InteriorFamily](HarnackFlows/Geometry/Interior.lean).
 
 The proof for a solution in the standard parametrization (1.2) has four steps.
 
@@ -79,9 +87,11 @@ In [Euclidean space](HarnackFlows/Harnack/Euclidean.lean) the function $\psi$ is
 
 Let $G$ act by isometries on Minkowski space and preserve each image $x(M,t)$. On a complete connected spacelike hypersurface, [spatial projection](HarnackFlows/Geometry/SpacelikeGraph.lean) is a local diffeomorphism that increases lengths. Hence it is a covering of Euclidean space and is injective. For each $B\in G$ we obtain a unique label $L_t(y)$ with
 
-$$
-x(L_t(y),t)=B(x(y,t)).
-$$
+<div align="center">
+
+$\displaystyle x(L_t(y),t)=B(x(y,t)).$
+
+</div>
 
 The inverse function theorem with the time coordinate included yields smoothness of $L_t$. Both velocities in (1.2) are normal. Differentiating the identity in time yields $dx(\partial_t L_t)=0$. [ImageSymmetry](HarnackFlows/Geometry/ImageSymmetry.lean) proves that $L_t$ is a fixed diffeomorphism $L$. [SpacelikeQuotient](HarnackFlows/Harnack/SpacelikeQuotient.lean) proves that the projection onto the orbit space defined at one interior time is open. The hypothesis on this orbit space is compactness.
 
@@ -95,14 +105,22 @@ For [Remarks 1.3 and 1.4](HarnackFlows/Geometry/MinkowskiSupport.lean), a linear
 
 [MoserHarnack](HarnackFlows/PDE/MoserHarnack.lean) and [Applications](HarnackFlows/PDE/Applications.lean) prove both implications between (1.5) and (1.6). The proofs `theorem_1_10_log_pos` and `theorem_1_10_log_neg` integrate $\log |f|$ along a space-time path as in (1.8). The action has an infimum for positive speed and a supremum for negative speed. For the converse one may prescribe the velocity of a short path at a given point and optimize the resulting quadratic expression.
 
-The open-interval proof `theorem_1_10` uses an integrating factor and proves constancy of the sign by connectedness. [InteriorMoser](HarnackFlows/Harnack/InteriorMoser.lean) specializes it to the second fundamental form of the moving hypersurface. Theorem 1.6 then yields the time factor $\sqrt{b/a}\exp((a-b)\bar{R}/(n+1))$. [Comparison](HarnackFlows/Harnack/Comparison.lean) derives the power law equivalence and applies it to Theorem 1.1 for $p>-1$ and to Theorem 1.7. In the specialization following (1.6) on p. 7, the printed quotient inequality has the sign $\geq$. As in (1.5), this sign applies when $f>0$ and changes to $\leq$ when $f<0$. The Lean statement `theorem_1_10_power` multiplies by $f$ before stating the inequality. For $p<-1$ the differential inequality in Theorem 1.1 has the opposite sign from the lower bound required by (1.5).
+The open-interval proof `theorem_1_10` uses an integrating factor and proves constancy of the sign by connectedness. [InteriorMoser](HarnackFlows/Harnack/InteriorMoser.lean) specializes it to the second fundamental form of the moving hypersurface. Theorem 1.6 then yields the time factor
+
+<div align="center">
+
+$\displaystyle \sqrt{\frac{b}{a}}\exp\left(\frac{(a-b)\bar{R}}{n+1}\right).$
+
+</div>
+
+[Comparison](HarnackFlows/Harnack/Comparison.lean) derives the power law equivalence and applies it to Theorem 1.1 for $p\gt -1$ and to Theorem 1.7. In the specialization following (1.6) on p. 7, the printed quotient inequality has the sign $\geq$. As in (1.5), this sign applies when $f\gt 0$ and changes to $\leq$ when $f\lt 0$. The Lean statement `theorem_1_10_power` multiplies by $f$ before stating the inequality. For $p\lt -1$ the differential inequality in Theorem 1.1 has the opposite sign from the lower bound required by (1.5).
 
 </details>
 
 <details>
 <summary>§2 · Curvature functions</summary>
 
-[OperatorFunctions](HarnackFlows/Curvature/OperatorFunctions.lean) works with a smooth representation $\Phi=\rho(p_1,\ldots,p_m)$ by power sums, as in (2.5). The corresponding power sums of an endomorphism $W$ are $\mathrm{tr}(W^k)$. Definition 2.12 includes this representation in the definition of a curvature function. [InvariantPolynomial](HarnackFlows/Curvature/InvariantPolynomial.lean) derives the power sum representation for symmetric polynomials from Newton’s identities. [DeterminantExample](HarnackFlows/Curvature/DeterminantExample.lean) proves the determinant formula in Example 2.2, including the factor $1/k!$.
+[OperatorFunctions](HarnackFlows/Curvature/OperatorFunctions.lean) works with a smooth representation $\Phi=\rho(p_1,\ldots,p_m)$ by power sums, as in (2.5). The corresponding power sums of an endomorphism $W$ are $\operatorname{tr}(W^k)$. Definition 2.12 includes this representation in the definition of a curvature function. [InvariantPolynomial](HarnackFlows/Curvature/InvariantPolynomial.lean) derives the power sum representation for symmetric polynomials from Newton’s identities. [DeterminantExample](HarnackFlows/Curvature/DeterminantExample.lean) proves the determinant formula in Example 2.2, including the factor $1/k!$.
 
 For a smooth symmetric function $\Phi$ on an open permutation-invariant set $\Gamma$, [InvariantExtension](HarnackFlows/Curvature/InvariantExtension.lean) proves the representation cited on p. 13. The function $\rho$ is smooth on an open neighborhood of the image of $\Gamma$ under the first $n$ power sums. This includes spectra with repeated eigenvalues.
 
@@ -123,23 +141,35 @@ At repeated eigenvalues the coefficient in (2.7) is half the second directional 
 
 [FlowCalculus](HarnackFlows/Geometry/FlowCalculus.lean) treats the affine connection, the tangential and normal decompositions and Lemmas 3.1–3.2. In (1.1) the normal is parallel along each time line. [EvolutionEqs](HarnackFlows/Geometry/EvolutionEqs.lean) proves Lemmas 3.3–3.6 by commuting covariant derivatives and differentiating the shape operator. The trace and second differential from §2 enter Lemma 3.7.
 
-Write $c=\varphi(s)\psi$ and let $W$ denote the shape operator. Set $Y=x_{\ast}W^{-1}\mathrm{grad}_g c$. The general formula `SpeedData.lemma_3_7_master_evolution` contains the term
+Write $c=\varphi(s)\psi$ and let $W$ denote the shape operator. Set $Y=x_{\ast}W^{-1}\operatorname{grad}_g c$. The general formula `SpeedData.lemma_3_7_master_evolution` contains the term
 
-$$
-\frac{1}{c}\overline{\mathrm{Rm}}(\dot x,Y,\nu,\dot x).
-$$
+<div align="center">
+
+$\displaystyle \frac{1}{c}\overline{\mathrm{Rm}}(\dot x,Y,\nu,\dot x).$
+
+</div>
 
 The specialization `CurvatureSpeedFlow.lemma_3_7_master_evolution` proves (3.12) when this term vanishes. The distinction matters for footnote 8.
 
 #### Parallel weights in Assumption 2.13(iv)
 
-[UnitWeight](HarnackFlows/Geometry/UnitWeight.lean) extends $\psi$ from the spacelike and timelike unit vectors by $\psi(v)=\psi(v/\sqrt{|\bar g(v,v)|})$ for $\bar g(v,v)\ne 0$. [OpenTime](HarnackFlows/Harnack/OpenTime.lean) uses the original values on the unit bundle in `InteriorFamily.SpeedLaw.ofUnit`.
+[UnitWeight](HarnackFlows/Geometry/UnitWeight.lean) extends $\psi$ from the spacelike and timelike unit vectors by
+
+<div align="center">
+
+$\displaystyle \psi(v)=\psi\left(\frac{v}{\sqrt{|\bar{g}(v,v)|}}\right)$
+
+</div>
+
+for $\bar g(v,v)\neq 0$. [OpenTime](HarnackFlows/Harnack/OpenTime.lean) uses the original values on the unit bundle in `InteriorFamily.SpeedLaw.ofUnit`.
 
 Let $S$ be a vector field along a curve and let $Z$ be the [vertical gradient](HarnackFlows/Geometry/VerticalDerivative.lean) of $\psi$. At a fixed time $t$ choose the [parallel field](HarnackFlows/Geometry/ParallelAlong.lean) $P$ with $P(t)=S(t)$. The connection terms cancel in the difference of the two derivatives at $t$. Since $\psi(P)$ is constant, [ParallelInvariance](HarnackFlows/Geometry/ParallelInvariance.lean) yields
 
-$$
-\frac{d}{dt}\psi(S(t))=\bar g\bigl(\bar\nabla_t S,Z(S(t))\bigr).
-$$
+<div align="center">
+
+$\displaystyle \frac{d}{dt}\psi(S(t))=\bar g\bigl(\bar\nabla_t S,Z(S(t))\bigr).$
+
+</div>
 
 If $S$ and $W$ are parallel, $\psi(S+sW)$ is constant along the curve for every fixed $s$. Differentiation in $s$ at zero yields constancy of $\bar g(W,Z(S))$. Hence $Z(S)$ is parallel. [Anisotropy](HarnackFlows/Geometry/Anisotropy.lean) applies these identities to the normal in (1.1).
 
@@ -158,17 +188,27 @@ The curvature commutator annihilates $\overline{\mathrm{Rm}}(U,V,\nu,Z)$ for the
 
 [Polar](HarnackFlows/Geometry/Polar.lean) determines the tangential velocity from the derivative of the normal. [GaussMap](HarnackFlows/Geometry/GaussMap.lean) relates the two second fundamental forms, proves reciprocity of the principal curvatures and proves the equivalence of (4.3) and (4.4). [InteriorPolar](HarnackFlows/Harnack/InteriorPolar.lean) derives the dual velocity from (4.3). [Pseudo](HarnackFlows/Harnack/Pseudo.lean) uses horoconvexity to bound the polar principal curvatures from above by one.
 
-For $-1\leq p<0$ the dual exponent is $-p$ and the coefficient in Theorem 1.9 is $p/((p-1)t)$. [Expanding](HarnackFlows/Harnack/Expanding.lean) uses the positive expansion rate $F^p$, the negative of the signed speed in the paper. The maximum principle applies on the compact parameter manifold. This argument requires only a polar immersion.
+For $-1\leq p\lt 0$ the dual exponent is $-p$ and the coefficient in Theorem 1.9 is $p/((p-1)t)$. [Expanding](HarnackFlows/Harnack/Expanding.lean) uses the positive expansion rate $F^p$, the negative of the signed speed in the paper. The maximum principle applies on the compact parameter manifold. This argument requires only a polar immersion.
 
 #### Global properties of the polar
 
 The paper cites Gerhardt for Theorems 4.1–4.3. The Lean proof of strict support uses linear height functions on the compact connected parameter manifold. Here $n\geq 2$ as in the first paragraph of §1. At a point $z$, the height $y\mapsto B(X(y),Z(z))$ has Hessian $-h$ at $z$ by [ConvexSlice](HarnackFlows/Geometry/ConvexSlice.lean). In particular $z$ is a strict local maximum.
 
-[HeightZeros](HarnackFlows/Geometry/HeightZeros.lean) treats the regular and critical zeros of a height. [HeightComponents](HarnackFlows/Geometry/HeightComponents.lean) and [PositiveHeights](HarnackFlows/Geometry/PositiveHeights.lean) track the connected components of its positive set as the direction varies. [GlobalSupport](HarnackFlows/Geometry/GlobalSupport.lean) rules out antipodal points and proves $B(X(y),Z(z))<0$ for $y\neq z$. [GaussRegularity](HarnackFlows/Geometry/GaussRegularity.lean) and [GlobalPolar](HarnackFlows/Geometry/GlobalPolar.lean) prove the regularity of the Gauss embedding and identify its image. Put $Q_\tau=\lbrace u\in A\colon B(u,u)=\tau\rbrace$ and $h(u)=\sup_{y\in M}B(X(y),u)$, where $A$ is the ambient vector space and $\tau=B(Z,Z)$. Then
+[HeightZeros](HarnackFlows/Geometry/HeightZeros.lean) treats the regular and critical zeros of a height. [HeightComponents](HarnackFlows/Geometry/HeightComponents.lean) and [PositiveHeights](HarnackFlows/Geometry/PositiveHeights.lean) track the connected components of its positive set as the direction varies. [GlobalSupport](HarnackFlows/Geometry/GlobalSupport.lean) rules out antipodal points and proves $B(X(y),Z(z))\lt 0$ for $y\neq z$. [GaussRegularity](HarnackFlows/Geometry/GaussRegularity.lean) and [GlobalPolar](HarnackFlows/Geometry/GlobalPolar.lean) prove the regularity of the Gauss embedding and identify its image. Put
 
-$$
-Z(M)=\lbrace u\in Q_\tau\colon h(u)=0\rbrace.
-$$
+<div align="center">
+
+$`\displaystyle \begin{gathered}Q_\tau=\lbrace u\in A\colon B(u,u)=\tau\rbrace,\\[0.4em]h(u)=\sup_{y\in M}B(X(y),u),\end{gathered}`$
+
+</div>
+
+where $A$ is the ambient vector space and $\tau=B(Z,Z)$. Then
+
+<div align="center">
+
+$\displaystyle Z(M)=\lbrace u\in Q_\tau\colon h(u)=0\rbrace.$
+
+</div>
 
 [PolarSet](HarnackFlows/Geometry/PolarSet.lean) proves the same description on a time slice under the strict support and tangent space hypotheses. In the hyperbolic case [Achronal](HarnackFlows/Geometry/Achronal.lean) applies the mean value theorem and Darboux's theorem to exclude timelike curves between points of the polar.
 
@@ -176,28 +216,38 @@ $$
 
 [ConvexBody](HarnackFlows/Geometry/ConvexBody.lean) contains another proof in all positive dimensions. It assumes that $X$ is injective and lies on the boundary of a convex cone with nonempty interior. The cone condition follows when the projective image is the boundary of a convex body in an affine chart. The weak support inequality follows from a supporting linear form. Differentiating at a point of equality, we obtain strict support away from the point of contact. The case $n=1$ uses this global convexity assumption.
 
-For the remark following Theorem 4.2, [Beltrami](HarnackFlows/Geometry/Beltrami.lean) constructs the strictly convex body in the Klein model for $n\geq 2$. Its boundary is the projection of the original hypersurface. A Lorentz change of coordinates sending a point of the hyperboloid to $(1,0)$ puts the whole polar in $z^0>0$ precisely when the chosen point projects to the interior of the body.
+For the remark following Theorem 4.2, [Beltrami](HarnackFlows/Geometry/Beltrami.lean) constructs the strictly convex body in the Klein model for $n\geq 2$. Its boundary is the projection of the original hypersurface. A Lorentz change of coordinates sending a point of the hyperboloid to $(1,0)$ puts the whole polar in $z^0\gt 0$ precisely when the chosen point projects to the interior of the body.
 
 </details>
 
 <details>
 <summary>§5 · Maximum principle and signs</summary>
 
-[MainTheorems](HarnackFlows/Harnack/MainTheorems.lean) applies Lemma 5.1 to the pointwise evolution and proves the differential inequalities in Lemma 5.2. For $u=\dot{f}/f$ in (1.1), the test function is $q=t(u-\beta)+p/(p+1)$. [ParabolicMP](HarnackFlows/PDE/ParabolicMP.lean) proves the maximum principle, including the version on a compact set of representatives. For a solution of (1.1) on $(0,T)$, [restrict the flow](HarnackFlows/Harnack/OpenStatic.lean) to $[a,b]\subset(0,T)$, apply the estimate at $t-a$ and let $a$ decrease to zero. This uses no extension of the flow through either endpoint.
+[MainTheorems](HarnackFlows/Harnack/MainTheorems.lean) applies Lemma 5.1 to the pointwise evolution and proves the differential inequalities in Lemma 5.2. For $u=\dot{f}/f$ in (1.1), the test function is
+
+<div align="center">
+
+$\displaystyle q=t(u-\beta)+\frac{p}{p+1}.$
+
+</div>
+
+[ParabolicMP](HarnackFlows/PDE/ParabolicMP.lean) proves the maximum principle, including the version on a compact set of representatives. For a solution of (1.1) on $(0,T)$, [restrict the flow](HarnackFlows/Harnack/OpenStatic.lean) to $[a,b]\subset(0,T)$, apply the estimate at $t-a$ and let $a$ decrease to zero. This uses no extension of the flow through either endpoint.
 
 In [Theorem 5.3](HarnackFlows/Harnack/OpenStaticFlat.lean), an ambient isometry preserving all the spacelike slices induces a [fixed diffeomorphism](HarnackFlows/Harnack/OpenStaticQuotient.lean) of the parameter manifold. Indeed, the normal is parallel along each time line in (1.1). Differentiating the transformation rule for the normal shows that the velocity of the change of labels lies in the kernel of the Weingarten operator. Strict convexity makes this kernel trivial. Thus each value of $u$ is attained on a fixed compact set of representatives of the quotient.
 
 Theorems 1.6, 1.7 and 1.9 assume compactness. For [Theorem 5.5](HarnackFlows/Harnack/OpenStaticSpaceForms.lean) and [Theorem 5.6](HarnackFlows/Harnack/ExpandingComplete.lean), completeness of one connected slice suffices. Indeed, the [Gauss equation](HarnackFlows/Geometry/MyersGauss.lean) and strict convexity yield sectional curvature at least one for the induced metric. Since $n\geq 2$, [Bonnet–Myers](HarnackFlows/Geometry/Myers.lean) yields compactness. In Theorem 5.6 the complete metric is that of the original hypersurface.
 
-For $f=\psi H^p$ with $p>0$, [WeightedPowers](HarnackFlows/Harnack/WeightedPowers.lean) carries the additional curvature term of §3 through (5.6) and (5.4) in both signatures. Write $C$ for the contraction of the curvature tensor before division by $\psi$. The right side of the lower bound for the parabolic operator on $q$ then contains $tC/\psi$. If $C\geq 0$, dropping this term yields the inequality in Lemma 5.2.
+For $f=\psi H^p$ with $p\gt 0$, [WeightedPowers](HarnackFlows/Harnack/WeightedPowers.lean) carries the additional curvature term of §3 through (5.6) and (5.4) in both signatures. Write $C$ for the contraction of the curvature tensor before division by $\psi$. The right side of the lower bound for the parabolic operator on $q$ then contains $tC/\psi$. If $C\geq 0$, dropping this term yields the inequality in Lemma 5.2.
 
 For $p\notin\lbrace 0,-1\rbrace$ the flat estimate in the standard parametrization has the form
 
-$$
-Q=\partial_t f-b(df,df)+\frac{p}{(p+1)t}f.
-$$
+<div align="center">
 
-One has $Q\geq 0$ for $p>-1$ and $Q\leq 0$ for $p<-1$ under the corresponding structural hypotheses. The sign of $f$ for $-1<p<0$ accounts for the reversal between the estimates for $u$ and $Q$.
+$\displaystyle Q=\partial_t f-b(df,df)+\frac{p}{(p+1)t}f.$
+
+</div>
+
+One has $Q\geq 0$ for $p\gt -1$ and $Q\leq 0$ for $p\lt -1$ under the corresponding structural hypotheses. The sign of $f$ for $-1\lt p\lt 0$ accounts for the reversal between the estimates for $u$ and $Q$.
 
 #### Complete solutions of Theorems 5.7 and 5.9
 
@@ -205,21 +255,27 @@ For compact hypersurfaces the proof follows §5. For complete connected noncompa
 
 Fix a time. In the Lorentzian case, pass to the [simply connected cover](HarnackFlows/Geometry/LorentzCover.lean) of the hypersurface. On the direct sum of the ambient tangent bundle and a trivial line, define $D_U(Y,a)=(V,b)$ by
 
-$$
-V=\bar\nabla_U Y+aU,
-$$
+<div align="center">
 
-$$
-b=U(a)-\bar g(U,Y).
-$$
+$\displaystyle V=\bar\nabla_U Y+aU,$
+
+</div>
+
+<div align="center">
+
+$\displaystyle b=U(a)-\bar g(U,Y).$
+
+</div>
 
 This connection is [flat](HarnackFlows/Geometry/LorentzParallel.lean) since the sectional curvature is one. A [parallel frame](HarnackFlows/Geometry/LorentzGlobal.lean) yields a [de Sitter immersion](HarnackFlows/Geometry/LorentzRealization.lean) with the same first and second fundamental forms.
 
 Let $B$ be the ambient bilinear form, $X$ the position and $Z$ the unit normal. Put $L=X+Z$. Take $K=Z-X$ in [de Sitter space](HarnackFlows/Geometry/NullLorentz.lean) and $K=X-Z$ in [hyperbolic space](HarnackFlows/Geometry/NullMotion.lean). Both fields are null and $B(L,K)=-2$. In either case the curvature bound yields
 
-$$
-B(dL,dL)\geq g \qquad\text{and}\qquad B(dL,dK)\leq 0.
-$$
+<div align="center">
+
+$\displaystyle B(dL,dL)\geq g \quad\text{and}\quad B(dL,dK)\leq 0.$
+
+</div>
 
 Suppose the second inequality is strict at $p$ in some direction. Use the [chart](HarnackFlows/Geometry/NullSlice.lean) of the projective null cone with pole $[K(p)]$ and put $r=-B(L,K(p))/2$. Along the lift of any straight line through the origin, $r^{-1/2}$ is [convex](HarnackFlows/Geometry/NullConvex.lean), with initial value one and initial derivative zero. Thus $r\leq 1$. The speed bound and completeness yield a [section over the whole chart](HarnackFlows/Geometry/NullLift.lean).
 
@@ -231,17 +287,29 @@ In (1.1) the quotient is $u=\dot f/f$. In the standard parametrization (1.2) it 
 
 The two examples below were constructed during the formalization.
 
-**Inverse concave case** · Write $G(r)=1/F(r^{-1})$ for the speed as a function of the principal radii. For $1\leq\lambda\leq 3/2$ we require
+**Inverse concave case** · Write $G(r)=1/F(r^{-1})$ for the speed as a function of the principal radii. For $1\leq \lambda\leq 3/2$ we require
 
-$$
-G(\lambda,1,1)=\frac43-\frac1{3\lambda}.
-$$
+<div align="center">
 
-To extend this prescription, let $x_i=1/r_i$ and put $D=\max(0,2\max_i x_i-\sum_i x_i)$. Define
+$\displaystyle G(\lambda,1,1)=\frac43-\frac1{3\lambda}.$
 
-$$
-K=\frac{(\sum_i x_i)^2-2\sum_i x_i^2+D^2}{3x_1x_2x_3}, \qquad H=\frac54\Big(\sum_i x_i^{12}\Big)^{-1/12}.
-$$
+</div>
+
+To extend this prescription, let $x_i=1/r_i$ and put
+
+<div align="center">
+
+$\displaystyle D=\max(0,2\max_i x_i-\sum_i x_i).$
+
+</div>
+
+Define
+
+<div align="center">
+
+$`\displaystyle \begin{gathered}K=\frac{(\sum_i x_i)^2-2\sum_i x_i^2+D^2}{3x_1x_2x_3},\\[0.4em]H=\frac54\Big(\sum_i x_i^{12}\Big)^{-1/12}.\end{gathered}`$
+
+</div>
 
 [Supporting planes](HarnackFlows/Critical/Support.lean) imply concavity of $K$. When the $x_i$ are the sides of a triangle, the coefficients of a supporting plane are $2(1-\cos\theta_i)/3$, where $\theta_i$ is opposite $x_i$. Otherwise $K=4\min_i r_i/3$. The [power mean](HarnackFlows/Critical/PowerMean.lean) satisfies $H\leq 5\min_i r_i/4$.
 
@@ -249,77 +317,121 @@ Take a [smooth concave function](HarnackFlows/Critical/SmoothMinimum.lean) $h$ w
 
 Let $e$ be the axis, $v\in\mathbb{S}^3$ the normal and $y=\langle v,e\rangle^2$. The [support function](HarnackFlows/Critical/Profiles.lean) is
 
-$$
-s=\sqrt{a(1+\beta y)}, \qquad \beta=\tfrac12 e^{-8t/3}, \qquad a=e^{2t}(1+\beta)^{-1/4}.
-$$
+<div align="center">
 
-The [embedding](HarnackFlows/Critical/Parametrization.lean) is $X=(a/s)(v+\beta\langle v,e\rangle e)$. Its [principal radii](HarnackFlows/Critical/PrincipalRadii.lean) are $(a/s)(\lambda,1,1)$ with $\lambda=(1+\beta)/(1+\beta y)$. Hence $s_t=G$ and $f=-s_t$. The [fixed normal condition](HarnackFlows/Geometry/FixedNormal.lean) yields (1.1).
+$`\displaystyle \begin{gathered}s=\sqrt{a(1+\beta y)},\quad \beta=\frac12 e^{-8t/3},\\[0.4em]a=e^{2t}(1+\beta)^{-1/4}.\end{gathered}`$
+
+</div>
+
+The [embedding](HarnackFlows/Critical/Parametrization.lean) is
+
+<div align="center">
+
+$\displaystyle X=\frac{a}{s}\bigl(v+\beta\langle v,e\rangle e\bigr).$
+
+</div>
+
+Its [principal radii](HarnackFlows/Critical/PrincipalRadii.lean) are $(a/s)(\lambda,1,1)$ with $\lambda=(1+\beta)/(1+\beta y)$. Hence $s_t=G$ and $f=-s_t$. The [fixed normal condition](HarnackFlows/Geometry/FixedNormal.lean) yields (1.1).
 
 At a fixed normal, $\dot f/f$ attains its minimum at $y=0$. Substituting $\beta=9/20$ and then $\beta=2/5$ yields $27/29$ and $449/483$, respectively. Thus the infimum decreases. The Lean proof translates the time origin to an earlier interior time and [passes to (1.2)](HarnackFlows/Critical/Counterexample.lean).
 
 **Inverse convex case** · For the second example take the [dual speed](HarnackFlows/InverseConvex/Speed.lean)
 
-$$
-G(r)=\frac{7}{24}\sum_{i=1}^3r_i+\frac{\sum_{i=1}^3r_i^2}{8\sum_{i=1}^3r_i}.
-$$
+<div align="center">
 
-Supporting planes imply convexity, and the partial derivatives are positive on the positive cone. Again write $y=\langle v,e\rangle^2$. Starting at the unit sphere, choose $\varepsilon=10^{-7}$ and $\psi(v)=1+\varepsilon(12y+5y^2)$. For the support function $s(t,y)$ put
+$\displaystyle G(r)=\frac{7}{24}\sum_{i=1}^3r_i+\frac{\sum_{i=1}^3r_i^2}{8\sum_{i=1}^3r_i}.$
 
-$$
-r=s-2ys_y, \qquad D=\frac{1-y}{3}(2s_y+4ys_{yy}), \qquad L=r+D.
-$$
+</div>
+
+Supporting planes imply convexity, and the partial derivatives are positive on the positive cone. Again write $y=\langle v,e\rangle^2$. Starting at the unit sphere, choose $\varepsilon=10^{-7}$ and
+
+<div align="center">
+
+$\displaystyle \psi(v)=1+\varepsilon(12y+5y^2).$
+
+</div>
+
+For the support function $s(t,y)$ put
+
+<div align="center">
+
+$`\displaystyle \begin{gathered}r=s-2ys_y,\\[0.4em]D=\frac{1-y}{3}(2s_y+4ys_{yy}),\quad L=r+D.\end{gathered}`$
+
+</div>
 
 The [principal radii](HarnackFlows/InverseConvex/AxialRadii.lean) are $r,r,r+3D$. Thus $G=L+D^2/(4L)$. At fixed normal the equation is
 
-$$
-s_t=\psi\left(L+\frac{D^2}{4L}\right), \qquad s(0,y)=1.
-$$
+<div align="center">
 
-For this example Lean proves short-time existence directly. Expand in powers of $y/8$ and sum the uniform norms of the coefficients. The diagonal entry of $L$ in degree $n$ is $1-4n(n+1)/3$. Solving the [scalar equations](HarnackFlows/InverseConvex/Damping.lean) for the term $-4n(n+1)/3$ yields a [contraction](HarnackFlows/InverseConvex/Contraction.lean) for the remaining terms. The series can be [differentiated](HarnackFlows/InverseConvex/SeriesDerivatives.lean) to every order in $y$ for $|y|<2$. The [evolution equation](HarnackFlows/InverseConvex/Solution.lean) then implies [joint smoothness](HarnackFlows/InverseConvex/Smooth.lean) at positive times. Both radii stay positive for a common time interval. The [embedding](HarnackFlows/InverseConvex/Geometry.lean) is obtained from the support function.
+$\displaystyle s_t=\psi\left(L+\frac{D^2}{4L}\right), \quad s(0,y)=1.$
+
+</div>
+
+For this example Lean proves short-time existence directly. Expand in powers of $y/8$ and sum the uniform norms of the coefficients. The diagonal entry of $L$ in degree $n$ is $1-4n(n+1)/3$. Solving the [scalar equations](HarnackFlows/InverseConvex/Damping.lean) for the term $-4n(n+1)/3$ yields a [contraction](HarnackFlows/InverseConvex/Contraction.lean) for the remaining terms. The series can be [differentiated](HarnackFlows/InverseConvex/SeriesDerivatives.lean) to every order in $y$ for $|y|\lt 2$. The [evolution equation](HarnackFlows/InverseConvex/Solution.lean) then implies [joint smoothness](HarnackFlows/InverseConvex/Smooth.lean) at positive times. Both radii stay positive for a common time interval. The [embedding](HarnackFlows/InverseConvex/Geometry.lean) is obtained from the support function.
 
 At the initial sphere, $u=s_{tt}/s_t$ extends continuously to $t=0$. The initial value and the [right derivative at the equator](HarnackFlows/InverseConvex/Rise.lean) are
 
-$$
-u(0,y)=1+8\varepsilon-35\varepsilon y^2, \qquad \partial_t^+u(0,0)=32\varepsilon^2.
-$$
+<div align="center">
 
-Thus $u(t_2,0)>1+8\varepsilon$ for small $t_2>0$. By [compactness](HarnackFlows/InverseConvex/Interior.lean) there is a time $0<t_1<t_2$ with $\sup_y u(t_1,y)<u(t_2,0)$. Both times are interior to the interval of the [geometric flow](HarnackFlows/InverseConvex/Counterexample.lean).
+$`\displaystyle \begin{gathered}u(0,y)=1+8\varepsilon-35\varepsilon y^2,\\[0.4em]\partial_t^+u(0,0)=32\varepsilon^2.\end{gathered}`$
+
+</div>
+
+Thus $u(t_2,0)\gt 1+8\varepsilon$ for small $t_2\gt 0$. By [compactness](HarnackFlows/InverseConvex/Interior.lean) there is a time $0\lt t_1\lt t_2$ with
+
+<div align="center">
+
+$\displaystyle \sup_y u(t_1,y)\lt u(t_2,0).$
+
+</div>
+
+Both times are interior to the interval of the [geometric flow](HarnackFlows/InverseConvex/Counterexample.lean).
 
 #### Einstein term in Theorem 1.6, Remark 1.8 and Theorem 5.4 (pp. 5–6 and 34)
 
-[Mean](HarnackFlows/Harnack/Mean.lean) and [InteriorMean](HarnackFlows/Harnack/InteriorMean.lean) take $H=\mathrm{tr} W$. The unweighted calculation proves
+[Mean](HarnackFlows/Harnack/Mean.lean) and [InteriorMean](HarnackFlows/Harnack/InteriorMean.lean) take $H=\operatorname{tr} W$. The unweighted calculation proves
 
-$$
-\partial_t H-b(dH,dH)-\tfrac{\bar{R}H}{n+1}+\tfrac{H}{2t}\geq 0.
-$$
+<div align="center">
 
-For $f=cH$ with constant $c>0$, time rescaling changes the coefficient of $f$ to $c\bar{R}/(n+1)$. For a variable weight with the curvature cancellation of §3, `theorem_5_4_mcf_einstein_of_bonus_le` allows any constant $\beta\leq\psi\bar{R}/(n+1)$ everywhere. On a compact hypersurface `theorem_5_4_mcf_einstein_anisotropic` takes the infimum of this expression.
+$\displaystyle \partial_t H-b(dH,dH)-\frac{\bar{R}H}{n+1}+\frac{H}{2t}\geq 0.$
 
-For a general parallel weight on a compact hypersurface, the following correction to (5.7) uses the extra term from §3. Put $b_0=\psi\bar R/(n+1)$ and $V=x_{\ast}\mathrm{grad}_h f$. Let $Z$ be the tangential projection of the vertical gradient of $\psi$ and put $C=\overline{\mathrm{Rm}}(V,Z,\nu,V)$. For $0<a<t$, let $\beta$ be the minimum over $M\times[a,t]$ of
+</div>
 
-$$
-b_0-\sqrt{\max\lbrace 0,-C/(2\psi)\rbrace}.
-$$
+For $f=cH$ with constant $c\gt 0$, time rescaling changes the coefficient of $f$ to $c\bar{R}/(n+1)$. For a variable weight with the curvature cancellation of §3, `theorem_5_4_mcf_einstein_of_bonus_le` allows any constant $\beta\leq \psi\bar{R}/(n+1)$ everywhere. On a compact hypersurface `theorem_5_4_mcf_einstein_anisotropic` takes the infimum of this expression.
+
+For a general parallel weight on a compact hypersurface, the following correction to (5.7) uses the extra term from §3. Put $b_0=\psi\bar R/(n+1)$ and $V=x_{\ast}\operatorname{grad}_h f$. Let $Z$ be the tangential projection of the vertical gradient of $\psi$ and put $C=\overline{\mathrm{Rm}}(V,Z,\nu,V)$. For $0\lt a\lt t$, let $\beta$ be the minimum over $M\times[a,t]$ of
+
+<div align="center">
+
+$\displaystyle b_0-\sqrt{\max\left\lbrace 0,-\frac{C}{2\psi}\right\rbrace}.$
+
+</div>
 
 At a spatial minimum of $u$ in (1.1), [WeightedMinimum](HarnackFlows/Harnack/WeightedMinimum.lean) proves
 
-$$
-\partial_t u\geq 2(u-b_0)^2+C/\psi.
-$$
+<div align="center">
 
-When $u\leq\beta$, the right side is at least $2(u-\beta)^2$. The [maximum principle](HarnackFlows/Harnack/WeightedEinstein.lean) and the [change of parameters](HarnackFlows/Harnack/WeightedGeometric.lean) yield
+$\displaystyle \partial_t u\geq 2(u-b_0)^2+\frac{C}{\psi}.$
 
-$$
-\frac{\partial_t f-b(df,df)}{f}\geq\beta-\frac{1}{2(t-a)}.
-$$
+</div>
+
+When $u\leq \beta$, the right side is at least $2(u-\beta)^2$. The [maximum principle](HarnackFlows/Harnack/WeightedEinstein.lean) and the [change of parameters](HarnackFlows/Harnack/WeightedGeometric.lean) yield
+
+<div align="center">
+
+$\displaystyle \frac{\partial_t f-b(df,df)}{f}\geq \beta-\frac{1}{2(t-a)}.$
+
+</div>
 
 If the position and normal extend smoothly in space and time through $t=0$ and the initial second fundamental form is positive definite, [WeightedInitialGradient](HarnackFlows/Harnack/WeightedInitialGradient.lean) extends the gradient to time zero. [WeightedInitial](HarnackFlows/Harnack/WeightedInitial.lean) proves that the minimum on $M\times[0,t]$ equals the infimum over $M\times(0,t]$. The estimate then holds with $a=0$.
 
-The factor $c$ is necessary. For latitudes of the unit sphere, write $X(t,y)=(a(t),b(t)y)$ with $a'=cna$ and $b=\sqrt{1-a^2}$. Then $H=na/b$ and $u=c(n+H^2/n)$. For each $0<c<1$ the proof chooses a sufficiently late time and a sufficiently small positive height at that time. The resulting smooth solution satisfies
+The factor $c$ is necessary. For latitudes of the unit sphere, write $X(t,y)=(a(t),b(t)y)$ with $a'=cna$ and $b=\sqrt{1-a^2}$. Then $H=na/b$ and $u=c(n+H^2/n)$. For each $0\lt c\lt 1$ the proof chooses a sufficiently late time and a sufficiently small positive height at that time. The resulting smooth solution satisfies
 
-$$
-t(u-n)+\tfrac{1}{2}<0, \qquad t(u-cn)+\tfrac{1}{2}>0
-$$
+<div align="center">
+
+$\displaystyle t(u-n)+\frac{1}{2}\lt 0, \quad t(u-cn)+\frac{1}{2}\gt 0$
+
+</div>
 
 before extinction. [Round](HarnackFlows/Geometry/Round.lean) verifies the embedding, tangent map, normal, principal curvatures, velocity and lifetime in extrinsic coordinates. [RoundMotion](HarnackFlows/Geometry/RoundMotion.lean) and [QuadricSurface](HarnackFlows/Geometry/QuadricSurface.lean) lift the solution to a smooth family of embeddings into the unit sphere. [RoundExample](HarnackFlows/Harnack/RoundExample.lean) proves that the spatial gradient vanishes and verifies the weighted mean curvature flow in both (1.1) and (1.2). The theorem `Round.theorem_5_4_counterexample` proves both strict inequalities for this family.
 
@@ -327,9 +439,9 @@ before extinction. [Round](HarnackFlows/Geometry/Round.lean) verifies the embedd
 
 [Unweighted](HarnackFlows/Harnack/Unweighted.lean) constructs the constant parallel weight. It derives $h\leq g$ from $\kappa_i\leq 1$ in the Lorentzian case by expanding in an orthonormal principal frame. The space form inequalities follow from Theorems 5.5 and 5.7.
 
-For Remark 5.8, [WeingartenTrace](HarnackFlows/Geometry/WeingartenTrace.lean) commutes the trace with covariant differentiation. [MeanEvolution](HarnackFlows/Geometry/MeanEvolution.lean) derives (5.8). In (1.1) the drift is $-V$. At a spatial maximum the drift vanishes, $\Delta H\leq 0$ and $H^2\leq n\lvert A\rvert^2$. Therefore, $\partial_t H-nH\leq -H^3/n$ in the original parametrization as well. Hence [the proposed inequality fails](HarnackFlows/Harnack/AncientMean.lean) whenever $t-s>n/(2H^2)$ at that maximum. An ancient solution admits arbitrarily early starting times $s$.
+For Remark 5.8, [WeingartenTrace](HarnackFlows/Geometry/WeingartenTrace.lean) commutes the trace with covariant differentiation. [MeanEvolution](HarnackFlows/Geometry/MeanEvolution.lean) derives (5.8). In (1.1) the drift is $-V$. At a spatial maximum the drift vanishes, $\Delta H\leq 0$ and $H^2\leq n\lvert A\rvert^2$. Therefore, $\partial_t H-nH\leq -H^3/n$ in the original parametrization as well. Hence [the proposed inequality fails](HarnackFlows/Harnack/AncientMean.lean) whenever $t-s\gt n/(2H^2)$ at that maximum. An ancient solution admits arbitrarily early starting times $s$.
 
-[DeSitter](HarnackFlows/Geometry/DeSitter.lean) also checks an explicit ancient family in extrinsic coordinates. Here $a=e^{nt}$, $b=\sqrt{1+a^2}$ and $\kappa=a/b$. The spherical term fails at time $t$ whenever the starting time $s$ satisfies $t-s>1/(2n\kappa(t)^2)$.
+[DeSitter](HarnackFlows/Geometry/DeSitter.lean) also checks an explicit ancient family in extrinsic coordinates. Here $a=e^{nt}$, $b=\sqrt{1+a^2}$ and $\kappa=a/b$. The spherical term fails at time $t$ whenever the starting time $s$ satisfies $t-s\gt 1/(2n\kappa(t)^2)$.
 
 </details>
 
@@ -338,21 +450,25 @@ For Remark 5.8, [WeingartenTrace](HarnackFlows/Geometry/WeingartenTrace.lean) co
 
 [Equation (6.1)](HarnackFlows/Intrinsic/SectionSix.lean) holds on a compact boundaryless three-manifold with negative sectional curvature evolving by cross curvature flow, provided each positive-time metric is locally isometrically embeddable in $\mathbb{R}^{3,1}$. In any orthonormal frame, with $v=\sqrt{\det E}$ and $v_i=\nabla_i v$, the conclusion is
 
-$$
-\partial_t v-v^{-1}E^{ij}v_i v_j+\tfrac{3v}{4t}\geq 0.
-$$
+<div align="center">
+
+$\displaystyle \partial_t v-v^{-1}E^{ij}v_i v_j+\frac{3v}{4t}\geq 0.$
+
+</div>
 
 The proof starts with a local isometric immersion at a fixed time. The [Gauss and Codazzi equations](HarnackFlows/Intrinsic/GaussCodazzi.lean) and [negative sectional curvature](HarnackFlows/Intrinsic/Orientation.lean) yield a choice of normal for which the shape operator $A$ is positive definite. Write $h=g(A\cdot,\cdot)$ and $K=\det A$. Lean proves [Andrews' observation](HarnackFlows/Intrinsic/Andrews.lean) and both [volume-form identities](HarnackFlows/Intrinsic/Volume.lean) on p. 37. In an orthonormal frame,
 
-$$
-E=\mathrm{adj}A, \qquad \det E=K^2, \qquad c=Kh.
-$$
+<div align="center">
+
+$\displaystyle E=\operatorname{adj}A, \quad \det E=K^2, \quad c=Kh.$
+
+</div>
 
 #### The proof through Theorem 1.1
 
 Fix $s\in(0,t)$. On overlaps, the first fundamental form and the positive second fundamental form determine the local immersion up to an [affine Lorentz isometry](HarnackFlows/Intrinsic/Rigidity.lean). These isometries are locally constant on each overlap. The [transition maps](HarnackFlows/Intrinsic/ImmersionCover.lean) define a [cover](HarnackFlows/Intrinsic/DiscreteCover.lean) on which the local immersions at time $s$ agree. This cover can be disconnected.
 
-The [moving frame equations](HarnackFlows/Intrinsic/MotionSystem.lean) determine the position, the normal and the tangent frame from their values at $s$. The [Gauss and Weingarten equations](HarnackFlows/Intrinsic/MotionRealization.lean) propagate along this system. [Equivariance](HarnackFlows/Intrinsic/Equivariance.lean) follows by uniqueness for the linear system. In particular the ambient isometries are independent of time. The resulting [Gauss curvature flow](HarnackFlows/Intrinsic/GaussRealization.lean) has velocity $K\nu$ and induces the lift of $g(t)$ for every $0<t<T$.
+The [moving frame equations](HarnackFlows/Intrinsic/MotionSystem.lean) determine the position, the normal and the tangent frame from their values at $s$. The [Gauss and Weingarten equations](HarnackFlows/Intrinsic/MotionRealization.lean) propagate along this system. [Equivariance](HarnackFlows/Intrinsic/Equivariance.lean) follows by uniqueness for the linear system. In particular the ambient isometries are independent of time. The resulting [Gauss curvature flow](HarnackFlows/Intrinsic/GaussRealization.lean) has velocity $K\nu$ and induces the lift of $g(t)$ for every $0\lt t\lt T$.
 
 To compare two solutions agreeing at $s$, use the same immersion at that time. In the fixed normal parametrization the [maximum principle](HarnackFlows/Intrinsic/UniqueMotion.lean) applied to the difference of the support functions yields equality. Returning to the original labels, we obtain [equality of the metrics](HarnackFlows/Intrinsic/Comparison.lean) for all later times in the common interval.
 
@@ -362,11 +478,27 @@ Since $K=v$, Theorem 1.1 with $p=3$ yields the [estimate on the quotient](Harnac
 
 In the [intrinsic proof](HarnackFlows/Intrinsic/CrossCurvature.lean), the [variation of the metric](HarnackFlows/Intrinsic/Variation.lean) yields
 
-$$
-D=\tfrac12 g^{-1}\partial_t g=KA, \qquad K=(\det D)^{1/4}, \qquad A=K^{-1}D.
-$$
+<div align="center">
 
-Thus the [local shape operators agree](HarnackFlows/Intrinsic/Gluing.lean) on overlaps and vary smoothly in time. No family of immersions depending smoothly on time is assumed. Let $h(V,\cdot)=dK$ and $u=(\partial_t K-dK(V))/K$. Lean [differentiates the Gauss equation](HarnackFlows/Intrinsic/Commutation.lean) and derives the [evolution equation](HarnackFlows/Intrinsic/SpeedEvolution.lean) for $u$ under Gauss curvature flow. At a spatial minimum, $\partial_t u\geq 4u^2/3$. The [maximum principle](HarnackFlows/Intrinsic/Minimum.lean) yields $u\geq -3/(4t)$. The [gradient identity](HarnackFlows/Intrinsic/Einstein.lean) yields $dK(V)=K^{-1}E^{ij}\nabla_i K\nabla_j K$.
+$`\displaystyle \begin{gathered}D=\frac12 g^{-1}\partial_t g=KA,\quad K=(\det D)^{1/4},\\[0.4em]A=K^{-1}D.\end{gathered}`$
+
+</div>
+
+Thus the [local shape operators agree](HarnackFlows/Intrinsic/Gluing.lean) on overlaps and vary smoothly in time. No family of immersions depending smoothly on time is assumed. Let $h(V,\cdot)=dK$ and
+
+<div align="center">
+
+$\displaystyle u=\frac{\partial_t K-dK(V)}{K}.$
+
+</div>
+
+Lean [differentiates the Gauss equation](HarnackFlows/Intrinsic/Commutation.lean) and derives the [evolution equation](HarnackFlows/Intrinsic/SpeedEvolution.lean) for $u$ under Gauss curvature flow. At a spatial minimum, $\partial_t u\geq 4u^2/3$. The [maximum principle](HarnackFlows/Intrinsic/Minimum.lean) yields $u\geq -3/(4t)$. The [gradient identity](HarnackFlows/Intrinsic/Einstein.lean) yields
+
+<div align="center">
+
+$\displaystyle dK(V)=K^{-1}E^{ij}\nabla_i K\nabla_j K.$
+
+</div>
 
 #### Comparison with the uniqueness argument on p. 38
 
@@ -386,7 +518,13 @@ An earlier [conditional proof](HarnackFlows/Harnack/CompactQuotient.lean) takes 
 
 ### 1. Theorems 1.1 and 5.3 at $p=-1$
 
-The two extrema appear to have been interchanged on pp. 4 and 34. For $p=-1$ and $\varphi=1$, the factor $1/f$ in (3.12) is negative since $f=-\psi/F$. Applying the [maximum principle](HarnackFlows/Harnack/OpenTime.lean) yields the following statements for $u=(\partial_t f-b(df,df))/f$ in (1.2).
+The two extrema appear to have been interchanged on pp. 4 and 34. For $p=-1$ and $\varphi=1$, the factor $1/f$ in (3.12) is negative since $f=-\psi/F$. In (1.2), write
+
+$$
+u=\frac{\partial_t f-b(df,df)}{f}.
+$$
+
+By the [maximum principle](HarnackFlows/Harnack/OpenTime.lean), we obtain the following monotonicity statements.
 
 - If $F$ is inverse concave, $\sup u$ is nonincreasing.
 - If $F$ is inverse convex, $\inf u$ is nondecreasing.
@@ -396,14 +534,14 @@ The two extrema appear to have been interchanged on pp. 4 and 34. For $p=-1$ and
 Footnote 8 (p. 25) omits the [derivative of the weight](HarnackFlows/Geometry/EvolutionEqs.lean#L1186-L1204) $c=\varphi(s)\psi(\nu)$ when replacing $d_h f(\nabla_X h)$ by $X(f)$. The missing term on the right-hand side of [(3.12)](HarnackFlows/Geometry/EvolutionEqs.lean#L1565-L1605) is
 
 $$
-+\frac{1}{c}\thinspace\overline{\mathrm{Rm}}(\dot{x},x_{\ast}(\mathrm{grad}_h c),\nu,\dot{x}).
++\frac{1}{c}\thinspace\overline{\mathrm{Rm}}(\dot{x},x_{\ast}(\operatorname{grad}_h c),\nu,\dot{x}).
 $$
 
 The correction does not affect Theorem 1.1, where the ambient space is flat, or Theorems 1.6, 1.7 and 1.9, where $c\equiv 1$.
 
 ### 3. Remark 1.8 and Theorem 5.4
 
-Equation (5.7) contains $u-\bar{R}/(n+1)$. For $f=cH$ with constant $c>0$ the [correct expression](HarnackFlows/Harnack/OpenStaticMean.lean) is $u-c\bar{R}/(n+1)$. For every $0<c<1$, [round spheres](HarnackFlows/Harnack/RoundExample.lean) violate the inequality with the printed coefficient. [Theorem 1.6](HarnackFlows/Harnack/InteriorMean.lean) has $c=1$ and holds as stated. For a variable parallel weight, the [weighted estimate](HarnackFlows/Harnack/WeightedInitial.lean) includes the curvature term from Lemma 3.7. The discussion of §5 above explains the choice of coefficient.
+Equation (5.7) contains $u-\bar{R}/(n+1)$. For $f=cH$ with constant $c\gt 0$ the [correct expression](HarnackFlows/Harnack/OpenStaticMean.lean) is $u-c\bar{R}/(n+1)$. For every $0\lt c\lt 1$, [round spheres](HarnackFlows/Harnack/RoundExample.lean) violate the inequality with the printed coefficient. [Theorem 1.6](HarnackFlows/Harnack/InteriorMean.lean) has $c=1$ and holds as stated. For a variable parallel weight, the [weighted estimate](HarnackFlows/Harnack/WeightedInitial.lean) includes the curvature term from Lemma 3.7. The discussion of §5 above explains the choice of coefficient.
 
 ### 4. The uniqueness argument in §6
 

@@ -391,8 +391,6 @@ The two extrema appear to have been interchanged on pp. 4 and 34. For $p=-1$ and
 - If $F$ is inverse concave, $\sup u$ is nonincreasing.
 - If $F$ is inverse convex, $\inf u$ is nondecreasing.
 
-The [ellipsoids](HarnackFlows/Critical/Counterexample.lean) and the [axially symmetric flow](HarnackFlows/InverseConvex/Counterexample.lean) are counterexamples to the printed monotonicities. This correction concerns only $p=-1$.
-
 ### 2. Lemma 3.7 and footnote 8
 
 Footnote 8 (p. 25) omits the [derivative of the weight](HarnackFlows/Geometry/EvolutionEqs.lean#L1186-L1204) $c=\varphi(s)\psi(\nu)$ when replacing $d_h f(\nabla_X h)$ by $X(f)$. The missing term on the right-hand side of [(3.12)](HarnackFlows/Geometry/EvolutionEqs.lean#L1565-L1605) is

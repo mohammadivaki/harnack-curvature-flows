@@ -518,7 +518,7 @@ An earlier [conditional proof](HarnackFlows/Harnack/CompactQuotient.lean) takes 
 
 ### 1. Theorems 1.1 and 5.3 at $p=-1$
 
-The two extrema appear to have been interchanged on pp. 4 and 34. For $p=-1$ and $\varphi=1$, the factor $1/f$ in (3.12) is negative since $f=-\psi/F$. In (1.2), write
+The two extrema have been interchanged on pp. 4 and 34. For $p=-1$ and $\varphi=1$, the factor $1/f$ in (3.12) is negative since $f=-\psi/F$. In (1.2), write
 
 $$
 u=\frac{\partial_t f-b(df,df)}{f}.
